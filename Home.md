@@ -26,7 +26,7 @@ mod_id:name 填入模板的 innate skill
 * _/invincible groundSlam entity radius noSound noParticle hurtEntities_ 在实体的位置生成裂地效果后面四个为布尔值。
 
 
-* _/invincible setPlayerPhase value_ 设置自定义玩家阶段，结合["invincible:phase"](#invinciblephase)使用
+* _/invincible setPlayerPhase value_ 设置自定义玩家阶段，结合["invincible:phase"](#目前支持的condition解释)使用
 
 
 * _/invincible setStack value_ 设置技能层数
@@ -90,11 +90,11 @@ mod_id:name 填入模板的 innate skill
 
 
 * "set_phase"：
-  整数，本次动画开始播放后，玩家进入的阶段。配合自定义条件中的 ["invincible:phase"](#invinciblephase)使用
+  整数，本次动画开始播放后，玩家进入的阶段。配合自定义条件中的 ["invincible:phase"](#目前支持的condition解释)使用
 
 
 * "cooldown"：
-  整数，本次动画开始播放后，玩家进入的冷却tick数。配合自定义条件中的 ["invincible:cooldown"](#invinciblecooldown)使用
+  整数，本次动画开始播放后，玩家进入的冷却tick数。配合自定义条件中的 ["invincible:cooldown"](#目前支持的condition解释)使用
 
 
 * "not_charge"：
@@ -148,7 +148,7 @@ mod_id:name 填入模板的 innate skill
 
 
 * invincible:stack_count
-  检测玩家技能层数，一般结合命令 ["/invincible consumeStack 1"](#_invincible-consumestack-value_-消耗技能层数) 来使用
+  检测玩家技能层数，一般结合命令 ["/invincible consumeStack 1"](#目前提供的命令) 来使用
     1. "min"：整数，玩家技能栈的最小值
     2. "max"：整数，玩家技能栈的最大值
 
@@ -165,7 +165,7 @@ mod_id:name 填入模板的 innate skill
 
 
 * invincible:cooldown
-  检测技能的冷却状态，一般与 ["cooldown"](#cooldown) 合用
+  检测技能的冷却状态，一般与 ["cooldown"](#数据包目前支持的参数解释) 合用
     1. "inCooldown"：布尔值，请求玩家是否处于冷却。一般用false
 
 ## 特殊参数 "condition_animations"
