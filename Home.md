@@ -116,7 +116,7 @@ mod_id:name 填入模板的 innate skill
     2. "execute_at_target": 是否在目标身上执行，为布尔值
 
 
-* "dodge_success_command_list"：
+* "hit_command_list"：
   玩家成功攻击事件列表，玩家在动画播放期间成功造成伤害时执行。
 
   参数同上。
