@@ -9,6 +9,8 @@
 
 [武器模板注册](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/gameassets/InvincibleWeaponCapabilityPresets.java)
 
+[样例项目](https://github.com/GaylordFockerCN/Mo-Falchion)
+
 ## 数据包示例
 测试物品：invincible:datapack_debug 可用give命令获取。使用此物品时控制台会打印本次按键输入信息。
 
