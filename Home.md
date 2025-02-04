@@ -10,6 +10,7 @@
 [武器模板注册](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/gameassets/InvincibleWeaponCapabilityPresets.java)
 
 [样例项目](https://github.com/GaylordFockerCN/Mo-Falchion)
+这个样例中的Skill是继承自无坚不摧提供的Skill的，也就是意味着你可以在其中继承[getTooltipOnItem](https://github.com/GaylordFockerCN/Mo-Falchion/blob/master/src/main/java/com/p1nero/mo_falchion/skill/FalchionComboAttack.java)，即可添加技能描述。
 
 ## 数据包示例
 测试物品：invincible:datapack_debug 可用give命令获取。使用此物品时控制台会打印本次按键输入信息。
@@ -173,6 +174,15 @@ mod_id:name 填入模板的 innate skill
 * invincible:cooldown
   检测技能的冷却状态，一般与 ["cooldown"](#数据包目前支持的参数解释) 合用
     1. "inCooldown"：布尔值，请求玩家是否处于冷却。一般用false
+
+
+* invincible:dodge_success
+  检测玩家是否处于成功闪避后的一段时间内，这段时间与config中的RESET_TICK一致。
+
+
+* invincible:parry_success
+  检测玩家是否处于成功招架后的一段时间内，这段时间与config中的RESET_TICK一致。
+
 
 ## 特殊参数 "condition_animations"
 
