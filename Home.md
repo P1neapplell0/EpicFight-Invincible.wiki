@@ -56,6 +56,10 @@ mod_id:name 填入模板的 innate skill
 
 即config/invincible-common.toml
 
+
+* _effect_tick_ 重置招架成功/闪避成功判定的时间，即招架成功/闪避成功结束后多长时间内符合对应Condition的使用条件。默认20tick
+
+
 * _reset_tick_ 重置连段的时间，默认16tick
 
 
