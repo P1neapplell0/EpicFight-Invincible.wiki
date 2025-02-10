@@ -172,8 +172,7 @@ mod_id:name 填入模板的 innate skill
 
 
 * invincible:target_blocking
-  检测目标是否在防御状态，仅与坚不可摧一起安装时有效
-    1. "is_parry"：布尔值，true则请求是否处于完美招架状态。false则判断目标是否在防御。
+  检测目标是否在防御状态，对于怪物的检测仅与坚不可摧一起安装时有效。
 
 
 * invincible:cooldown
