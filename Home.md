@@ -12,6 +12,11 @@
 [样例项目](https://github.com/GaylordFockerCN/Mo-Falchion)
 这个样例中的Skill是继承自无坚不摧提供的Skill的，也就是意味着你可以在其中继承[getTooltipOnItem](https://github.com/GaylordFockerCN/Mo-Falchion/blob/master/src/main/java/com/p1nero/mo_falchion/skill/FalchionComboAttack.java)，即可添加技能描述。
 
+
+## 自定义按键和连击类型枚举
+首先[实现枚举类型ComboType](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/skill/api/ComboNode.java#L408)，然后[在主类注册分配id](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/InvincibleMod.java#L32)，最后订阅FMLClientSetupEvent事件，使用[InputManager.register()](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/client/events/InputManager.java#L56)即可绑定按键和自定义连击类型枚举。注册完成后，对于每个ComboNode，可以使用[addChild](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/skill/api/ComboNode.java#L239)或者[addLeaf](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/skill/api/ComboNode.java#L231)来添加自己的连击类型所触发的连击。
+
+
 ## 数据包示例
 测试物品：invincible:datapack_debug 可用give命令获取。使用此物品时控制台会打印本次按键输入信息。
 
