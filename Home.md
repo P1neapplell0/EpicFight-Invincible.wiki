@@ -154,13 +154,11 @@ mod_id:name 填入模板的 innate skill
 此处列出的并非是全部的Condition，史诗战斗以及其他附属的Condition亦可使用。 [本附属使用的Conditions](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/gameassets/InvincibleConditions.java)
 
 * invincible:jumping
-  玩家是否处于跳跃
-  无参数，玩家在跳跃状态时执行。由于本技能会顶掉原版的跳跃攻击和冲刺攻击，所以以此作为补偿。
+  玩家在跳跃状态时执行。由于本技能会顶掉原版的跳跃攻击和冲刺攻击，所以以此作为补偿。
 
 
 * invincible:sprinting
-  玩家是否处于冲刺状态
-  无参数，玩家在冲刺时执行。由于本技能会顶掉原版的跳跃攻击和冲刺攻击，所以以此作为补偿。
+  玩家在冲刺时执行。由于本技能会顶掉原版的跳跃攻击和冲刺攻击，所以以此作为补偿。
 
 
 * invincible:stack_count
@@ -185,16 +183,16 @@ mod_id:name 填入模板的 innate skill
 
 
 * invincible:dodge_success
-  检测玩家是否处于成功闪避后的一段时间内，这段时间与config中的RESET_TICK一致。
+  检测玩家是否处于成功闪避后的一段时间内，这段时间与config中的EFFECT_TICK一致。
 
 
 * invincible:parry_success
-  检测玩家是否处于成功招架后的一段时间内，这段时间与config中的RESET_TICK一致。
+  检测玩家是否处于成功招架后的一段时间内，这段时间与config中的EFFECT_TICK一致。
 
 
 ## 特殊参数 "condition_animations"
 
-参考[示例 第101行](https://github.com/GaylordFockerCN/EpicFight-Invincible/tree/master/src/main/resources/data/invincible/capabilities/weapons/invincible_combos/demo.json#L101)
+参考 [代码示例](https://github.com/GaylordFockerCN/Mo-Falchion/blob/master/src/main/java/com/p1nero/mo_falchion/gameassets/Skills.java#L35) 或 [数据包示例](https://github.com/GaylordFockerCN/EpicFight-Invincible/tree/master/src/main/resources/data/invincible/capabilities/weapons/invincible_combos/demo.json#L115)
 
 此参数用于控制一个按键在不同的条件组下播放不同的动画。当condition_animations参数存在时，同级参数仅 "key" 和 "combos"
 有效，其余会被忽略。
