@@ -3,14 +3,15 @@
 测试物品：invincible:debug 可用give命令获取。使用此物品时控制台会打印本次按键输入信息。
 
 
-原理很简单，就是把武器连段数据作为一个技能存下来，并且替换掉原来的WeaponInnate技能，然后自己写输入处理，然后再发起技能执行请求。输入部分实现了延迟发包和预存输入，支持双键。[输入请求原理](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/client/events/InputHandler.java)
+原理很简单，就是把武器连段数据作为一个技能存下来，并且替换掉原来的WeaponInnate技能，然后自己写[输入处理](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/client/events/InputManager.java)，再发起技能执行请求。输入部分实现了延迟发包和预存输入，支持双键，支持自定义按键和对应的连击类型。
 
 [技能模板注册](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/gameassets/InvincibleSkills.java)
 
 [武器模板注册](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/gameassets/InvincibleWeaponCapabilityPresets.java)
 
 [样例项目](https://github.com/GaylordFockerCN/Mo-Falchion)
-这个样例中的Skill是继承自无坚不摧提供的Skill的，也就是意味着你可以在其中继承[getTooltipOnItem](https://github.com/GaylordFockerCN/Mo-Falchion/blob/master/src/main/java/com/p1nero/mo_falchion/skill/FalchionComboAttack.java)，即可添加技能描述。
+
+这个样例项目中的Skill是继承自无坚不摧提供的ComboBasicAttack技能的，也就是意味着你可以在其中重写 [Skill#getTooltipOnItem](https://github.com/GaylordFockerCN/Mo-Falchion/blob/master/src/main/java/com/p1nero/mo_falchion/skill/FalchionComboAttack.java#L20) 方法，即可添加技能描述。同理，你也可以把它当一个正常的技能类来使用，例如订阅事件，添加Datakey等，实现收刀，蓄力之类的功能。
 
 
 ## 自定义按键和连击类型枚举
@@ -57,16 +58,16 @@ mod_id:name 填入模板的 innate skill
 即config/invincible-common.toml
 
 
-* _effect_tick_ 重置招架成功/闪避成功判定的时间，即招架成功/闪避成功结束后多长时间内符合对应Condition的使用条件。默认20tick
+* _effect_tick_ 招架成功/闪避成功结束后多长时间内符合对应Condition的使用条件。默认20tick
 
 
 * _reset_tick_ 重置连段的时间，默认16tick
 
 
-* _reserve_tick_ 预存输入时间，仅客户端有效，默认8tick
+* _reserve_tick_ 预存输入时间，仅客户端修改有效，默认8tick
 
 
-* _input_delay_tick_ 输入延迟时间，仅客户端有效，默认4tick
+* _input_delay_tick_ 输入延迟时间，仅客户端修改有效，默认4tick
 
 ## 数据包目前支持的参数解释
 
