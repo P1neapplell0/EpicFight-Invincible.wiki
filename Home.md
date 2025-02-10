@@ -151,7 +151,7 @@ mod_id:name 填入模板的 innate skill
 
 ## 目前支持的Condition解释
 
-此处列出的并非可用的，史诗战斗以及其他附属的Condition亦可使用。 [本附属使用的Conditions](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/gameassets/InvincibleConditions.java)
+此处列出的并非是全部的Condition，史诗战斗以及其他附属的Condition亦可使用。 [本附属使用的Conditions](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/gameassets/InvincibleConditions.java)
 
 * invincible:jumping
   玩家是否处于跳跃
