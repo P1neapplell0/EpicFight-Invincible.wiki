@@ -191,6 +191,23 @@ mod_id:name 填入模板的 innate skill
   检测玩家是否处于成功招架后的一段时间内，这段时间与config中的EFFECT_TICK一致。
 
 
+* invincible:up
+  检测玩家右方向键是否按下。
+
+
+* invincible:down
+  检测玩家下方向键是否按下。
+
+
+* invincible:left
+  检测玩家左方向键是否按下。
+
+
+* invincible:right
+  检测玩家右方向键是否按下。
+
+
+
 ## 特殊参数 "condition_animations"
 
 参考 [代码示例](https://github.com/GaylordFockerCN/Mo-Falchion/blob/master/src/main/java/com/p1nero/mo_falchion/gameassets/Skills.java#L35) 或 [数据包示例](https://github.com/GaylordFockerCN/EpicFight-Invincible/tree/master/src/main/resources/data/invincible/capabilities/weapons/invincible_combos/demo.json#L115)
