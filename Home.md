@@ -39,7 +39,7 @@ mod_id:name 填入模板的 innate skill
 * _/invincible groundSlam entity radius noSound noParticle hurtEntities_ 在实体的位置生成裂地效果后面四个为布尔值。
 
 
-* _/invincible setPlayerPhase value_ 设置自定义玩家阶段，结合["invincible:phase"](#目前支持的condition解释)使用
+* _/invincible setPlayerPhase value_ 设置自定义玩家阶段，不能为0，一旦使用将只有在死亡后才会自动重置为0。结合["invincible:phase"](#目前支持的condition解释)使用
 
 
 * _/invincible setStack value_ 设置技能层数
@@ -107,7 +107,7 @@ mod_id:name 填入模板的 innate skill
 
 
 * "set_phase"：
-  整数，本次动画开始播放后，玩家进入的阶段。配合自定义条件中的 ["invincible:phase"](#目前支持的condition解释)使用
+  整数，本次动画开始播放后，玩家进入的阶段。不能为0，一旦使用将只有在死亡后才会自动重置为0。配合自定义条件中的 ["invincible:phase"](#目前支持的condition解释)使用
 
 
 * "cooldown"：
