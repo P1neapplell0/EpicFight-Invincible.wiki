@@ -18,6 +18,14 @@
 首先[实现枚举类型ComboType](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/skill/api/ComboNode.java#L408)，然后[在主类注册分配id](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/InvincibleMod.java#L32)，最后订阅FMLClientSetupEvent事件，使用[InputManager.register()](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/client/events/InputManager.java#L56)即可绑定按键和自定义连击类型枚举。注册完成后，对于每个ComboNode，可以使用[addChild](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/skill/api/ComboNode.java#L239)或者[addLeaf](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/skill/api/ComboNode.java#L231)来添加自己的连击类型所触发的连击。
 
 
+## 额外需求
+如果在别的时候你需要额外请求技能执行，可用[InputManager#sendExecuteRequest](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/client/events/InputManager.java#L210)额外发起一次技能执行请求。第一个参数是请求执行的技能栏，一般填SkillSlots.WEAPON_INNATE，第二个是是否预存按键。若为true，则本次请求失败后的几个tick都会自动再次尝试请求。
+
+
+如果需要更加复杂的连段变化，可以使用[InvincibleCapabilityProvider#get](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/capability/InvincibleCapabilityProvider.java#L37)来获取InvinciblePlayer对象，然后使用[setCurrentNode()](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/capability/InvinciblePlayer.java#L153)来改变当前节点。
+
+
+
 ## 数据包示例
 测试物品：invincible:datapack_debug 可用give命令获取。使用此物品时控制台会打印本次按键输入信息。
 
