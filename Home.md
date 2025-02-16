@@ -79,7 +79,7 @@ mod_id:name 填入模板的 innate skill
 
 ## 数据包目前支持的参数解释
 
-如果你会使用indestructible（坚不可摧），那应该能很快上手
+如果你会使用indestructible（坚不可摧），那应该能很快上手。代码上则有对应的setter和getter可以使用。
 
 * "key"：
   本次动画所需的按键，共支持KEY_1, KEY_2, KEY_3, KEY_4, KEY_1_2, KEY_1_3, KEY_1_4, KEY_2_3, KEY_2_4, KEY_3_4;
@@ -104,6 +104,10 @@ mod_id:name 填入模板的 innate skill
 
 * "impact_multiplier"：
   修改本次攻击动画的冲击倍率，**值得注意的是，会替换动画原先的冲击倍率，而非叠加。**
+
+
+* "armor_negation":
+  修改本次攻击动画的穿甲值，直接修改为新填入的值，不能为0。
 
 
 * "stun_type"：
