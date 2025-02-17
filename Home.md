@@ -3,6 +3,9 @@
 测试物品：invincible:debug 可用give命令获取。使用此物品时控制台会打印本次按键输入信息。
 
 
+值得注意的是，技能注册可能在某些注册项之后。因此若有使用MobEffect之类的，必要时请使用Supplier。
+
+
 原理很简单，就是把武器连段数据作为一个技能存下来，并且替换掉原来的WeaponInnate技能，然后自己写[输入处理](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/client/events/InputManager.java)，再发起技能执行请求。输入部分实现了延迟发包和预存输入，支持双键，支持自定义按键和对应的连击类型。
 
 [技能模板注册](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/gameassets/InvincibleSkills.java)
