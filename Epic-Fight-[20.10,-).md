@@ -6,11 +6,11 @@
 值得注意的是，技能注册可能在某些注册项之后。因此若有使用MobEffect之类的，必要时请使用Supplier。
 
 
-原理很简单，就是把武器连段数据作为一个技能存下来，并且替换掉原来的WeaponInnate技能，然后自己写[输入处理](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/client/events/InputManager.java)，再发起技能执行请求。输入部分实现了延迟发包和预存输入，支持双键，支持自定义按键和对应的连击类型。
+原理很简单，就是把武器连段数据作为一个技能存下来，并且替换掉原来的WeaponInnate技能，然后自己写[输入处理](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/1.20.1-20.11/src/main/java/com/p1nero/invincible/client/events/InputManager.java)，再发起技能执行请求。输入部分实现了延迟发包和预存输入，支持双键，支持自定义按键和对应的连击类型。
 
-[技能模板注册](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/gameassets/InvincibleDemoSkills.java)
+[技能模板注册](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/1.20.1-20.11/src/main/java/com/p1nero/invincible/gameassets/InvincibleDemoSkills.java)
 
-[武器模板注册](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/gameassets/InvincibleWeaponCapabilityPresets.java)
+[武器模板注册](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/1.20.1-20.11/src/main/java/com/p1nero/invincible/gameassets/InvincibleWeaponCapabilityPresets.java)
 
 [样例项目](https://github.com/GaylordFockerCN/Mo-Falchion)
 
@@ -18,32 +18,34 @@
 
 
 ## 自定义按键和连击类型枚举
-首先[实现枚举类型ComboType](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/skill/api/ComboNode.java#L408)，然后[在主类注册分配id](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/InvincibleMod.java#L32)，最后订阅FMLClientSetupEvent事件，使用[InputManager.register()](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/client/events/InputManager.java#L56)即可绑定按键和自定义连击类型枚举。注册完成后，对于每个ComboNode，可以使用[addChild](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/skill/api/ComboNode.java#L239)或者[addLeaf](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/skill/api/ComboNode.java#L231)来添加自己的连击类型所触发的连击。
+首先[实现枚举类型ComboType](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/1.20.1-20.11/src/main/java/com/p1nero/invincible/skill/api/ComboNode.java#L408)，然后[在主类注册分配id](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/1.20.1-20.11/src/main/java/com/p1nero/invincible/InvincibleMod.java#L32)，最后订阅FMLClientSetupEvent事件，使用[InputManager.register()](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/1.20.1-20.11/src/main/java/com/p1nero/invincible/client/events/InputManager.java#L56)即可绑定按键和自定义连击类型枚举。注册完成后，对于每个ComboNode，可以使用[addChild](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/1.20.1-20.11/src/main/java/com/p1nero/invincible/skill/api/ComboNode.java#L239)或者[addLeaf](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/1.20.1-20.11/src/main/java/com/p1nero/invincible/skill/api/ComboNode.java#L231)来添加自己的连击类型所触发的连击。
 
 
 ## 额外需求
-如果在别的时候你需要额外请求技能执行，可用[InputManager#sendExecuteRequest](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/client/events/InputManager.java#L210)额外发起一次技能执行请求。第一个参数是请求执行的技能栏，一般填SkillSlots.WEAPON_INNATE，第二个是是否预存按键。若为true，则本次请求失败后的几个tick都会自动再次尝试请求。
+如果在别的时候你需要额外请求技能执行，可用[InputManager#sendExecuteRequest](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/1.20.1-20.11/src/main/java/com/p1nero/invincible/client/events/InputManager.java#L210)额外发起一次技能执行请求。第一个参数是请求执行的技能栏，一般填SkillSlots.WEAPON_INNATE，第二个是是否预存按键。若为true，则本次请求失败后的几个tick都会自动再次尝试请求。
 
 
-如果需要更加复杂的连段变化，可以使用[InvincibleCapabilityProvider#get](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/capability/InvincibleCapabilityProvider.java#L37)来获取InvinciblePlayer对象，然后使用[setCurrentNode()](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/capability/InvinciblePlayer.java#L153)来改变当前节点。
+如果需要更加复杂的连段变化，可以使用[InvincibleCapabilityProvider#get](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/1.20.1-20.11/src/main/java/com/p1nero/invincible/capability/InvincibleCapabilityProvider.java#L37)来获取InvinciblePlayer对象，然后使用[setCurrentNode()](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/capability/InvinciblePlayer.java#L153)来改变当前节点。
 
 
 
 ## 数据包示例
-测试物品：invincible:datapack_debug 可用give命令获取。使用此物品时控制台会打印本次按键输入信息。
+测试物品：invincible:custom_combo_demo 可用give命令获取。使用此物品时控制台会打印本次按键输入信息。
 
 
 首先需要注册连段数据，本质上是注册一个新的技能：[示例](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/1.20.1-20.11/run/config/invincible_combos/demo.json)
 
 **（注:自20.10起改在config/invincible_combos内存放连段数据，而非在data文件夹内）**
 
-
-接下来，和常规的武器模板一样，注册武器模板：[示例](https://github.com/GaylordFockerCN/EpicFight-Invincible/tree/master/src/main/resources/data/invincible/capabilities/weapons/types/datapack_demo.json)
+接下来，和常规的武器模板一样，注册武器模板：[示例](https://github.com/GaylordFockerCN/EpicFight-Invincible/tree/1.20.1-20.11/src/main/resources/data/invincible/capabilities/weapons/types/custom_combo_demo.json)
 
 需要注意的是，模板里的combos不应该放空，需要随便填一些，因为模板还是依赖于原本的方式。注意style要对应上，然后把上面注册的连段数据的
 mod_id:name 填入模板的 innate skill
 
-接下来就是应用到自己的武器上：[示例](https://github.com/GaylordFockerCN/EpicFight-Invincible/tree/master/src/main/resources/data/invincible/capabilities/weapons/datapack_debug.json)
+接下来就是应用到自己的武器上：[示例](https://github.com/GaylordFockerCN/EpicFight-Invincible/tree/1.20.1-20.11/src/main/resources/data/invincible/capabilities/weapons/datapack_debug.json)
+
+如果你只是想自定义一个武器技能（weapon innate skill），而沿用史诗战斗默认的武器类型数据包模板，可以参考[简单技能样例](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/1.20.1-20.11/run/config/invincible_skills/demo.json) 。你可以注册一个简单的武器技能，包括自定义动画和执行某些命令等。注册完成后将它填在原来的数据包的weapon_innate的位置即可。
+
 
 ## 目前提供的命令
 
@@ -174,7 +176,7 @@ mod_id:name 填入模板的 innate skill
 
 ## 目前支持的Condition解释
 
-此处列出的并非是全部的Condition，史诗战斗以及其他附属的Condition亦可使用。 [本附属使用的Conditions](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/master/src/main/java/com/p1nero/invincible/gameassets/InvincibleConditions.java)
+此处列出的并非是全部的Condition，史诗战斗以及其他附属的Condition亦可使用。 [本附属使用的Conditions](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/1.20.1-20.11/src/main/java/com/p1nero/invincible/gameassets/InvincibleConditions.java)
 
 * invincible:jumping
   玩家在跳跃状态时执行。由于本技能会顶掉原版的跳跃攻击和冲刺攻击，所以以此作为补偿。
@@ -256,7 +258,7 @@ mod_id:name 填入模板的 innate skill
 
 ## 特殊参数 "condition_animations"
 
-参考 [代码示例](https://github.com/GaylordFockerCN/Mo-Falchion/blob/master/src/main/java/com/p1nero/mo_falchion/gameassets/Skills.java#L35) 或 [数据包示例](https://github.com/GaylordFockerCN/EpicFight-Invincible/tree/master/src/main/resources/data/invincible/capabilities/weapons/invincible_combos/demo.json#L115)
+参考 [代码示例](https://github.com/GaylordFockerCN/Mo-Falchion/blob/1.20.1-20.11/src/main/java/com/p1nero/mo_falchion/gameassets/Skills.java#L35) 或 [数据包示例](https://github.com/GaylordFockerCN/EpicFight-Invincible/tree/1.20.1-20.11/src/main/resources/data/invincible/capabilities/weapons/invincible_combos/demo.json#L115)
 
 此参数用于控制一个按键在不同的条件组下播放不同的动画。当condition_animations参数存在时，同级参数仅 "key" 和 "combos"
 有效，其余会被忽略。
