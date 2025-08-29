@@ -47,6 +47,8 @@ invincible:name 填入模板的 innate skill
 
 接下来就是应用到自己的武器上：[示例](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/1.21.1/src/main/resources/data/invincible/capabilities/weapons/custom_weapon_demo.json)
 
+如果你只是想自定义一个武器技能（weapon innate skill），而沿用史诗战斗默认的武器类型数据包模板，可以参考[简单技能样例](https://github.com/GaylordFockerCN/EpicFight-Invincible/blob/1.21.1/run/config/invincible_skills/demo.json) 。你可以注册一个简单的武器技能，包括自定义动画和执行某些命令等。注册完成后将它填在原来的数据包的weapon_innate的位置即可。
+
 ## 目前提供的命令
 
 * _/invincible entityAfterImage entity_ 在实体的位置留下残影。
