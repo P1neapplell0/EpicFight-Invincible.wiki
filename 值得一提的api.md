@@ -1,3 +1,4 @@
+## 动画修改器
 使用无坚不摧，您可以很方便地修改现有的动画
 
 ### 使用ComboNode进行一般修改
@@ -43,3 +44,43 @@ ComboNode可添加各种便捷的即时动画修改参数，该操作并不会�
 
 ```
 随后，[你的modid:原动画path]将成为此动画的名字。调用它即可使用与原动画相同的动画，但是你可以随意调整参数并且不影响原动画。
+
+## 全新的动画类型
+无坚不摧自带了一些动画类型，希望它们可以帮助你
+
+### MultiPhaseAttackAnimation
+原版的史诗战斗并不会考虑多个碰撞箱的武器分开计算出伤的情况，因此无坚不摧提供了MultiPhaseAttackAnimation动画类，旨在对每个phase进行单独的出伤判断，适用于多碰撞箱武器。
+```java
+SUMMONED_SWORD_IN = builder.nextAccessor("effect/summoned_sword/summoned_sword_in", accessor ->
+                new MultiPhaseAttackAnimation(0.0F, accessor, SummonedSword_Circle,
+                        new MultiPhaseAttackAnimation.Phase(0, 0, 0, 0.55F, 0.55F, 0.55F, SummonedSword_Circle.get().searchJointByName("Root.001"), SIN_SUMMONED_SWORD_COLL)
+                                .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, EFNSounds.NOSOUND.get())
+                                .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.3F)),
+                        new MultiPhaseAttackAnimation.Phase(0, 0, 0, 0.55F, 0.55F, 0.55F, SummonedSword_Circle.get().searchJointByName("Root.002"), SIN_SUMMONED_SWORD_COLL)
+                                .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, EFNSounds.NOSOUND.get())
+                                .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.3F)),
+                        new MultiPhaseAttackAnimation.Phase(0, 0, 0, 0.55F, 0.55F, 0.55F, SummonedSword_Circle.get().searchJointByName("Root.003"), SIN_SUMMONED_SWORD_COLL)
+                                .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, EFNSounds.NOSOUND.get())
+                                .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.3F)),
+                        new MultiPhaseAttackAnimation.Phase(0, 0, 0, 0.55F, 0.55F, 0.55F, SummonedSword_Circle.get().searchJointByName("Root.004"), SIN_SUMMONED_SWORD_COLL)
+                                .addProperty(AnimationProperty.AttackPhaseProperty.SWING_SOUND, EFNSounds.NOSOUND.get())
+                                .addProperty(AnimationProperty.AttackPhaseProperty.DAMAGE_MODIFIER, ValueModifier.multiplier(0.3F))
+        );
+```
+### ScanAttackAnimation
+ScanAttackAnimation是专门为弓类动画准备的动画类，它会在攻击时间内（antic～contact）自动转向target或最近的攻击碰撞箱扫描到的实体。使用ScanAttackAnimation#getNearestScannedTarget即可获得当前最合适的目标。
+```java
+BOW_AUTO1 = builder.nextAccessor("biped/bow_auto1", accessor ->
+                new ScanAttackAnimation(0.15F, 0, 0.15F, 65 / 60F, 65 / 60F,
+                    InteractionHand.MAIN_HAND, EFBowColliders.BOW_SCAN, Armatures.BIPED.get().rootJoint, accessor, Armatures.BIPED)
+                        .addProperty(AnimationProperty.ActionAnimationProperty.CANCELABLE_MOVE, true)
+                        .addEvents(setFullBowUseTime(20 / 60F), shootIn(30 / 60F),
+                                setFullBowUseTime(50 / 60F), shootIn(60 / 60F)));
+        
+public static AnimationEvent.InTimeEvent<?> shootIn(float time) {
+        return AnimationEvent.InTimeEvent.create(time, ((livingEntityPatch, assetAccessor, animationParameters) -> {
+            LivingEntity target = ScanAttackAnimation.getTarget(livingEntityPatch);
+            //...射箭
+        }), AnimationEvent.Side.BOTH);
+    }
+```
