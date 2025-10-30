@@ -1,3 +1,4 @@
+*注意，本页内容可能不适用于旧版本
 ## 动画修改器
 使用无坚不摧，您可以很方便地修改现有的动画
 
@@ -23,7 +24,7 @@ basicAttack = ComboNode.createNode(Animations.SWORD_AUTO1)//1a
                 .addDodgeSuccessEvent();//动画期间触发完美闪避时
 ```
 ComboNode可添加各种便捷的即时动画修改参数，该操作并不会影响原动画。
-### 使用DuplicateAnimationRegistryEvent进行重新注册（13.5.0以后的版本）
+### 使用DuplicateAnimationRegistryEvent进行重新注册
 当你觉得ComboNode不足以满足你对动画的需求时，可以选择重新注册它。无坚不摧提供了DuplicateAnimationRegistryEvent，以免你复制它人的动画文件，占用体积。该过程发生在所有动画注册之后。
 
 以下是重新注册sword auto1的例子：
